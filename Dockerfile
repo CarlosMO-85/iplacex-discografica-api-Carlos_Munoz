@@ -3,7 +3,7 @@ WORKDIR /app
 COPY . .
 RUN gradle clean bootJar
 
-FROM openjdk:27-jdk-slim
+FROM eclipse-temurin:27-jre
 WORKDIR /app
 COPY --from=build /app/build/libs/discografia-1.jar app.jar
 EXPOSE 8080
